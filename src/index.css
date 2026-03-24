@@ -1,0 +1,174 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-pixel: "Press Start 2P", monospace;
+  --font-terminal: "VT323", monospace;
+}
+
+body {
+  background-color: #000;
+  color: #0ff;
+  font-family: var(--font-terminal);
+  overflow-x: hidden;
+}
+
+/* Static noise overlay */
+.static-noise {
+  position: fixed;
+  top: 0; left: 0; width: 100vw; height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.15;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  animation: noise-shift 0.2s infinite;
+}
+
+@keyframes noise-shift {
+  0% { transform: translate(0, 0); }
+  10% { transform: translate(-5%, -5%); }
+  20% { transform: translate(-10%, 5%); }
+  30% { transform: translate(5%, -10%); }
+  40% { transform: translate(-5%, 15%); }
+  50% { transform: translate(-10%, 5%); }
+  60% { transform: translate(15%, 0); }
+  70% { transform: translate(0, 10%); }
+  80% { transform: translate(-15%, 0); }
+  90% { transform: translate(10%, 5%); }
+  100% { transform: translate(5%, 0); }
+}
+
+.glitch-text {
+  position: relative;
+  display: inline-block;
+}
+
+.glitch-text::before,
+.glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #000;
+}
+
+.glitch-text::before {
+  left: 2px;
+  text-shadow: -2px 0 #0ff;
+  clip: rect(24px, 550px, 90px, 0);
+  animation: glitch-anim-2 3s infinite linear alternate-reverse;
+}
+
+.glitch-text::after {
+  left: -2px;
+  text-shadow: -2px 0 #f0f;
+  clip: rect(85px, 550px, 140px, 0);
+  animation: glitch-anim 2.5s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim {
+  0% { clip: rect(14px, 9999px, 16px, 0); transform: skew(0.8deg); }
+  5% { clip: rect(65px, 9999px, 96px, 0); transform: skew(0.1deg); }
+  10% { clip: rect(140px, 9999px, 145px, 0); transform: skew(0.5deg); }
+  15% { clip: rect(10px, 9999px, 30px, 0); transform: skew(0.2deg); }
+  20% { clip: rect(80px, 9999px, 110px, 0); transform: skew(0.9deg); }
+  25% { clip: rect(120px, 9999px, 130px, 0); transform: skew(0.4deg); }
+  30% { clip: rect(40px, 9999px, 60px, 0); transform: skew(0.7deg); }
+  35% { clip: rect(90px, 9999px, 100px, 0); transform: skew(0.3deg); }
+  40% { clip: rect(20px, 9999px, 40px, 0); transform: skew(0.6deg); }
+  45% { clip: rect(110px, 9999px, 120px, 0); transform: skew(0.8deg); }
+  50% { clip: rect(50px, 9999px, 70px, 0); transform: skew(0.1deg); }
+  55% { clip: rect(130px, 9999px, 150px, 0); transform: skew(0.5deg); }
+  60% { clip: rect(30px, 9999px, 50px, 0); transform: skew(0.2deg); }
+  65% { clip: rect(70px, 9999px, 90px, 0); transform: skew(0.9deg); }
+  70% { clip: rect(100px, 9999px, 110px, 0); transform: skew(0.4deg); }
+  75% { clip: rect(10px, 9999px, 20px, 0); transform: skew(0.7deg); }
+  80% { clip: rect(60px, 9999px, 80px, 0); transform: skew(0.3deg); }
+  85% { clip: rect(140px, 9999px, 150px, 0); transform: skew(0.6deg); }
+  90% { clip: rect(20px, 9999px, 30px, 0); transform: skew(0.8deg); }
+  95% { clip: rect(80px, 9999px, 100px, 0); transform: skew(0.1deg); }
+  100% { clip: rect(120px, 9999px, 140px, 0); transform: skew(0.5deg); }
+}
+
+@keyframes glitch-anim-2 {
+  0% { clip: rect(65px, 9999px, 100px, 0); transform: skew(0.3deg); }
+  5% { clip: rect(10px, 9999px, 30px, 0); transform: skew(0.8deg); }
+  10% { clip: rect(120px, 9999px, 140px, 0); transform: skew(0.1deg); }
+  15% { clip: rect(40px, 9999px, 60px, 0); transform: skew(0.5deg); }
+  20% { clip: rect(90px, 9999px, 110px, 0); transform: skew(0.2deg); }
+  25% { clip: rect(20px, 9999px, 40px, 0); transform: skew(0.9deg); }
+  30% { clip: rect(130px, 9999px, 150px, 0); transform: skew(0.4deg); }
+  35% { clip: rect(70px, 9999px, 90px, 0); transform: skew(0.7deg); }
+  40% { clip: rect(10px, 9999px, 20px, 0); transform: skew(0.3deg); }
+  45% { clip: rect(80px, 9999px, 100px, 0); transform: skew(0.6deg); }
+  50% { clip: rect(140px, 9999px, 150px, 0); transform: skew(0.8deg); }
+  55% { clip: rect(30px, 9999px, 50px, 0); transform: skew(0.1deg); }
+  60% { clip: rect(110px, 9999px, 130px, 0); transform: skew(0.5deg); }
+  65% { clip: rect(50px, 9999px, 70px, 0); transform: skew(0.2deg); }
+  70% { clip: rect(90px, 9999px, 100px, 0); transform: skew(0.9deg); }
+  75% { clip: rect(20px, 9999px, 30px, 0); transform: skew(0.4deg); }
+  80% { clip: rect(120px, 9999px, 140px, 0); transform: skew(0.7deg); }
+  85% { clip: rect(60px, 9999px, 80px, 0); transform: skew(0.3deg); }
+  90% { clip: rect(10px, 9999px, 40px, 0); transform: skew(0.6deg); }
+  95% { clip: rect(130px, 9999px, 150px, 0); transform: skew(0.8deg); }
+  100% { clip: rect(70px, 9999px, 90px, 0); transform: skew(0.1deg); }
+}
+
+.scanlines {
+  background: linear-gradient(
+    to bottom,
+    rgba(255,255,255,0),
+    rgba(255,255,255,0) 50%,
+    rgba(0,0,0,0.2) 50%,
+    rgba(0,0,0,0.2)
+  );
+  background-size: 100% 4px;
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  pointer-events: none;
+  z-index: 40;
+}
+
+.crt-flicker {
+  animation: crt-flicker 0.15s infinite;
+}
+
+@keyframes crt-flicker {
+  0% { opacity: 0.95; }
+  100% { opacity: 1; }
+}
+
+.screen-tear {
+  animation: screen-tear 4s infinite;
+}
+
+@keyframes screen-tear {
+  0%, 95%, 100% { transform: translateX(0); }
+  96% { transform: translateX(10px); }
+  97% { transform: translateX(-10px); }
+  98% { transform: translateX(5px); }
+  99% { transform: translateX(-5px); }
+}
+
+input[type=range] {
+  -webkit-appearance: none;
+  background: transparent;
+}
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: 24px;
+  width: 12px;
+  background: #f0f;
+  cursor: pointer;
+  border: 2px solid #0ff;
+  margin-top: -8px;
+}
+input[type=range]::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 8px;
+  cursor: pointer;
+  background: #000;
+  border: 1px solid #0ff;
+}
